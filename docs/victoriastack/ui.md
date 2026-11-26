@@ -120,4 +120,4 @@ log exploration, analytics, and log context. VictoriaTraces vmui supports LogsQL
 
 ## vmanomaly UI
 
-The [vmanomaly UI](/anomaly-detection/ui/) provides a vmui-like interface for exploring queries, comparing anomaly detection models, and backtesting configurations. Although `vmanomaly` is an Enterprise component, you can explore its UI in the public playground with [Metrics](https://play-vmanomaly.victoriametrics.com/metrics/), [Logs](https://play-vmanomaly.victoriametrics.com/logs/), or [Traces](https://play-vmanomaly.victoriametrics.com/traces/) data sources.
+The [vmanomaly UI](https://docs.victoriametrics.com/anomaly-detection/ui/) provides a vmui-like interface for exploring queries, comparing anomaly detection models, and backtesting configurations. Although `vmanomaly` is an Enterprise component, you can explore its UI in the public playground with [Metrics](https://play-vmanomaly.victoriametrics.com/metrics/), [Logs](https://play-vmanomaly.victoriametrics.com/logs/), or [Traces](https://play-vmanomaly.victoriametrics.com/traces/) data sources.

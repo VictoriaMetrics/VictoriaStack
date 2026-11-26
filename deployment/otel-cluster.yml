@@ -126,7 +126,7 @@ services:
 
   # Entry point into VictoriaStack: authorizes and routes requests to VictoriaMetrics, VictoriaTraces, and VictoriaLogs.
   vmstack:
-    image: victoriametrics/vmauth:latest
+    image: victoriametrics/vmauth:v1.156.0
     volumes: [ "./config/vmauth/cluster.yml:/etc/auth.yml" ]
     command: [ "--auth.config=/etc/auth.yml" ]
     ports: [ "8427:8427" ]

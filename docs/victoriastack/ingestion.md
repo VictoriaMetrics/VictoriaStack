@@ -16,7 +16,7 @@ There are three ways to deliver data to VictoriaStack - pick the one that matche
 | Path                                            | Use it when                                                                                                                                    |
 |-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
 | [OpenTelemetry Collector](#opentelemetry)       | you already collect telemetry with OpenTelemetry, or you start from scratch and want a single pipeline for all three signals                   |
-| [Agents you already run](#agents-and-protocols) | you run Prometheus, Vector, Grafana Alloy, Fluent Bit, Telegraf and others can push to VictoriaStack directly                                  |
+| [Agents you already run](#agents-and-protocols) | Prometheus, Vector, Grafana Alloy, Fluent Bit, Telegraf and many others can push to VictoriaStack directly                                     |
 | [vmagent, vlagent, vtagent](#native-ingestion)  | you want reliable and cost-efficient delivery: high throughput, on-disk buffering, replication between installations, and traffic compression. |
 
 <br>
