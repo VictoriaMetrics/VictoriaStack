@@ -45,17 +45,17 @@ The following vmauth configuration acts as a router in front of VictoriaStack co
 # unauthorized_user doesn't expect any credentials to be provided
 unauthorized_user:
   url_map:
-    - src_paths: [ "/metrics/.*" ]
+    - src_paths: [ "/metrics/(select|insert)/.*" ]
       url_prefix: "http://victoriametrics:8428/"
-      drop_src_path_prefix_parts: 1 # drops the /metrics prefix before forwarding the request
+      drop_src_path_prefix_parts: 2 # drops the /metrics/(insert/select) prefix before forwarding the request
 
-    - src_paths: [ "/logs/.*" ]
+    - src_paths: [ "/logs/(select|insert)/.*" ]
       url_prefix: "http://victorialogs:9428/"
-      drop_src_path_prefix_parts: 1
+      drop_src_path_prefix_parts: 1 # drops the /logs prefix before forwarding the request
 
-    - src_paths: [ "/traces/.*" ]
+    - src_paths: [ "/traces/(select|insert)/.*" ]
       url_prefix: "http://victoriatraces:10428/"
-      drop_src_path_prefix_parts: 1
+      drop_src_path_prefix_parts: 1 # drops the /traces prefix before forwarding the request
 ```
 
 With the configuration above, each service can be accessed via the vmauth endpoint using its own URL:
@@ -63,6 +63,8 @@ With the configuration above, each service can be accessed via the vmauth endpoi
 - `https://vmauth/metrics/...` - to access VictoriaMetrics
 - `https://vmauth/logs/...` - to access VictoriaLogs
 - `https://vmauth/traces/...` - to access VictoriaTraces
+
+> Note: the src_paths matches only `/select` or `/insert` subpaths, limiting access to other [sensitve endpoints](https://docs.victoriametrics.com/victoriastack/access-control/#sensitive-endpoints). You can allow more paths by modifying the expression or by following the [Endpoints filtering](https://docs.victoriametrics.com/victoriastack/access-control/#endpoints-filtering) section.
 
 A clustered installation runs several replicas of every component. List all of them in `url_prefix`, and vmauth spreads
 the requests among the replicas with a least-loaded round-robin policy:

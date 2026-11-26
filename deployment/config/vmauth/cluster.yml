@@ -3,6 +3,7 @@ unauthorized_user:
     # VictoriaMetrics access
     - src_paths: ["/metrics/select/.*"]
       drop_src_path_prefix_parts: 1
+      # requests will balance between destinations in url_prefix
       url_prefix:
        - "http://vmselect-1:8481"
        - "http://vmselect-2:8481"
